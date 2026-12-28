@@ -10,6 +10,16 @@ roles:
       - TypeScript
       - VB.NET
       - jQuery
+    cv:
+      description: Full-stack role implementing bug fixes, new features, and bespoke client reporting tools for a Project & Portfolio Management SaaS product used by enterprise customers across multiple sectors and regions. KeyedIn went on to merge with Sciforma, who were later acquired by Planview.
+      tech:
+        - C#/.NET
+        - ASP.NET MVC
+        - SQL Server
+        - Razor
+        - TypeScript
+        - VB.NET
+        - jQuery
     from: 2018-09-18
     to: 2019-10-10
 location: Cleckheaton, West Yorkshire, United Kingdom

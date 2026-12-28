@@ -14,5 +14,30 @@ roles:
       - Apollo Client
       - Tailwind CSS
       - Microsoft Azure
+    cv:
+      description: Senior developer within a small product team developing Red Flag Alert’s KYC/KYB data platform, which runs on an Azure-hosted, event-driven micro-services architecture.
+      highlights:
+        - Modernisation of the platform’s business data pipeline, turning billions of rows into digestible insights multiple times a day.
+        - Balancing tech debt and re-architecture needs with roadmap deliverables, ensuring the platform keeps pace with commercial ambitions.
+        - Roll-out of agentic infrastructure to streamline product development, with verification, guardrails, and observability at the core of the agents I build.
+        - BAU responsibilities including answering queries and fixing bugs raised through support, providing tech assistance on customer calls, and liaising with key stakeholders.
+      tech:
+        - TypeScript
+        - Vue.js
+        - Pinia
+        - Apollo Client
+        - Tailwind CSS
+        - Zod
+        - C#/.NET
+        - GraphQL
+        - Elasticsearch
+        - SQL Server
+        - Redis
+        - Azure Table Storage
+        - Databricks
+        - Azure Pipelines
+        - Bicep
+        - App Insights
+        - Claude Agent SDK
 location: Manchester, United Kingdom
 ---

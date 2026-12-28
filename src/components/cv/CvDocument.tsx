@@ -9,6 +9,8 @@ import {
 } from "@react-pdf/renderer";
 import type { CollectionEntry } from "astro:content";
 import type { ReactNode } from "react";
+import CvIcon, { type IconName } from "./CvIcon";
+import CvLogo from "./CvLogo";
 import { profile } from "../../data/profile";
 import { formatDate } from "@helpers/dates";
 import { toParagraphs } from "@helpers/text";
@@ -22,35 +24,57 @@ type CvDocumentProps = {
 /** Never hyphenate, so words stay intact when the PDF is searched or parsed */
 Font.registerHyphenationCallback((word) => [word]);
 
-const colors = { text: "#1e293b", muted: "#565491", rule: "#B7C3F3" };
+/** A TTF copy of the website's font, as WOFF2 glyphs render blank in the PDF */
+Font.register({
+  family: "Excalifont",
+  src: "./src/assets/fonts/Excalifont-Regular.ttf",
+});
+
+const colors = {
+  text: "#1e293b",
+  muted: "#565491",
+  rule: "#B7C3F3",
+  accent: "#6875ad",
+};
 
 const styles = StyleSheet.create({
   page: {
-    paddingVertical: 40,
+    paddingVertical: 32,
     paddingHorizontal: 48,
     fontFamily: "Helvetica",
     fontSize: 9.5,
     lineHeight: 1.4,
     color: colors.text,
   },
+  header: {
+    flexDirection: "row",
+    justifyContent: "space-between",
+    alignItems: "center",
+    gap: 16,
+  },
+  headerDetails: { flex: 1 },
   name: {
-    fontFamily: "Helvetica-Bold",
-    fontSize: 24,
+    fontFamily: "Excalifont",
+    fontSize: 30,
     lineHeight: 1.2,
     color: colors.muted,
   },
-  contact: { flexDirection: "row", flexWrap: "wrap", columnGap: 14 },
+  contact: { flexDirection: "row", gap: 14 },
+  contactItem: { flexDirection: "row", alignItems: "center", gap: 4 },
+  /** Lifts icons to the centre of the capitals, rather than of the line box */
+  contactIcon: { marginBottom: 3 },
   link: { color: colors.muted, textDecoration: "none" },
   summary: { marginTop: 8 },
   sectionTitle: {
-    fontFamily: "Helvetica-Bold",
-    fontSize: 13,
+    fontFamily: "Excalifont",
+    fontSize: 16,
+    lineHeight: 1.2,
     color: colors.muted,
     paddingBottom: 2,
     borderBottomWidth: 1.5,
     borderBottomColor: colors.rule,
-    marginTop: 14,
-    marginBottom: 6,
+    marginTop: 10,
+    marginBottom: 5,
   },
   entry: { marginBottom: 9 },
   row: { flexDirection: "row", justifyContent: "space-between", gap: 12 },
@@ -58,6 +82,16 @@ const styles = StyleSheet.create({
   title: { fontFamily: "Helvetica-Bold", fontSize: 10.5 },
   muted: { color: colors.muted },
   paragraph: { marginTop: 3 },
+  bullet: { flexDirection: "row", marginTop: 2 },
+  bulletMarker: {
+    width: 10,
+    fontFamily: "Helvetica-Bold",
+    fontSize: 14,
+    lineHeight: 1,
+    marginTop: -1.5,
+    color: colors.accent,
+  },
+  bulletText: { flex: 1 },
 });
 
 const withoutProtocol = (url: string) =>
@@ -67,6 +101,21 @@ const ExternalLink = ({ url }: { url: string }) => (
   <Link src={url} style={styles.link}>
     {withoutProtocol(url)}
   </Link>
+);
+
+const Contact = ({
+  icon,
+  children,
+}: {
+  icon: IconName;
+  children: ReactNode;
+}) => (
+  <View style={styles.contactItem}>
+    <View style={styles.contactIcon}>
+      <CvIcon name={icon} size={9} color={colors.accent} />
+    </View>
+    {children}
+  </View>
 );
 
 const SectionTitle = ({ children }: { children: ReactNode }) => (
@@ -108,6 +157,17 @@ const Paragraphs = ({ content }: { content?: string }) => (
   </>
 );
 
+const Bullets = ({ items }: { items: string[] }) => (
+  <>
+    {items.map((item) => (
+      <View key={item} style={styles.bullet} wrap={false}>
+        <Text style={styles.bulletMarker}>•</Text>
+        <Text style={styles.bulletText}>{item}</Text>
+      </View>
+    ))}
+  </>
+);
+
 const LabelledList = ({ label, items }: { label: string; items: string[] }) => (
   <Text style={styles.paragraph}>
     <Text style={styles.bold}>{label}: </Text>
@@ -139,17 +199,41 @@ export default function CvDocument({
       language="en-GB"
     >
       <Page size="A4" style={styles.page}>
-        <Text style={styles.name}>{profile.name}</Text>
-        <View style={styles.contact}>
-          <Text>{profile.location}</Text>
-          <Link src={`mailto:${profile.email}`} style={styles.link}>
-            {profile.email}
+        <View style={styles.header}>
+          <View style={styles.headerDetails}>
+            <Text style={styles.name}>{profile.name}</Text>
+            <View style={styles.contact}>
+              <Contact icon="location">
+                <Text>{profile.location}</Text>
+              </Contact>
+              <Contact icon="email">
+                <Link src={`mailto:${profile.email}`} style={styles.link}>
+                  {profile.email}
+                </Link>
+              </Contact>
+              <Contact icon="website">
+                <ExternalLink url={profile.website} />
+              </Contact>
+            </View>
+            <View style={styles.contact}>
+              <Contact icon="github">
+                <ExternalLink url={profile.github} />
+              </Contact>
+              <Contact icon="linkedin">
+                <ExternalLink url={profile.linkedin} />
+              </Contact>
+            </View>
+          </View>
+          <Link src={profile.website}>
+            <CvLogo size={64} />
           </Link>
-          <ExternalLink url={profile.website} />
-          <ExternalLink url={profile.github} />
-          <ExternalLink url={profile.linkedin} />
         </View>
         <Text style={styles.summary}>{profile.cvSummary}</Text>
+
+        <SectionTitle>Key skills</SectionTitle>
+        {profile.cvSkills.map(({ area, skills }) => (
+          <LabelledList key={area} label={area} items={skills} />
+        ))}
 
         <SectionTitle>Experience</SectionTitle>
         {roles.map((role) => (
@@ -161,14 +245,13 @@ export default function CvDocument({
               to={role.to}
             />
             <Paragraphs content={role.description} />
-            {role.tech && (
-              <LabelledList label="Tools + technologies" items={role.tech} />
-            )}
+            {role.cv?.highlights && <Bullets items={role.cv.highlights} />}
+            {role.tech && <LabelledList label="Tech" items={role.tech} />}
           </View>
         ))}
 
         <SectionTitle>Education</SectionTitle>
-        {courses.map(({ id, data, body }) => (
+        {courses.map(({ id, data }) => (
           <View key={id} style={styles.entry} wrap={false}>
             <EntryHeading
               title={data.course}
@@ -176,8 +259,6 @@ export default function CvDocument({
               from={data.from}
               to={data.to}
             />
-            <LabelledList label="Modules" items={data.modules} />
-            <Paragraphs content={body} />
           </View>
         ))}
 
@@ -188,7 +269,9 @@ export default function CvDocument({
               <Text style={styles.title}>{data.title}</Text>
               <ExternalLink url={data.path} />
             </View>
-            <Text style={styles.paragraph}>{data.description}</Text>
+            <Text style={styles.paragraph}>
+              {data.cv?.description ?? data.description}
+            </Text>
           </View>
         ))}
       </Page>

@@ -11,4 +11,6 @@ path: https://pixi.sofia.bio
 github: https://github.com/hey-sofia/sofi-pixi
 imagePath: /src/assets/sofi-pixi.png
 imageAltText: Screenshot taken from pixi.sofia.bio
+cv:
+  description: Interactive 2D graphics and physics experiments built with PixiJS, which takes advantage of WebGL and WebGPU to render in the browser.
 ---

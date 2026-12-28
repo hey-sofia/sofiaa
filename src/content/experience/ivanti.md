@@ -9,6 +9,25 @@ roles:
       - Angular, React
       - Android, Windows, iOS
       - MongoDB
+    cv:
+      description: Joined a new, cross-functional product team building offerings for the Supply Chain sector, collaborating with teams in the US and Poland.
+      highlights:
+        - Delivered features and bug fixes for Velocity, a terminal app used by some of the world’s largest Supply Chain companies, and later its port to iOS.
+        - Integrated SDKs from both software and hardware providers.
+        - Worked to a regimented QA strategy involving cross-team collaboration and phased rollouts.
+        - Built products for the company-wide Ivanti Neurons platform as part of Ivanti’s transition from licences to SaaS.
+      tech:
+        - C#/.NET
+        - Xamarin
+        - WPF
+        - Android
+        - iOS
+        - Windows
+        - TypeScript
+        - Angular
+        - React
+        - MongoDB
+        - Service Fabric
     from: 2019-10-21
     to: 2021-04-04
   - title: Software Engineer
@@ -24,7 +43,23 @@ roles:
       - Linux (Debian + RPM)
       - Bash
     cv:
-      description: Helped take an Industrial IoT (IIoT) platform to market following its acquisition by Ivanti, working alongside a dev team in France and Product/UX teams in the US.<br><br>Integrated the product tightly with both the Ivanti Neurons platform and Velocity app and, working with partners like Zebra, built features that enabled warehouse automation in a variety of ways and at scale.
+      description: Developed products for the Supply Chain sector as part of a cross-functional team in the UK, collaborating with a dev team in France and Product/UX teams in the US.
+      highlights:
+        - Helped take a newly acquired Industrial IoT (IIoT) platform to market, integrating it tightly with the Ivanti Neurons platform and Velocity app.
+        - Worked with industry partners like Zebra to build features that enabled warehouse automation in a variety of ways and at scale.
+      tech:
+        - TypeScript
+        - Vue.js
+        - Pinia
+        - Tailwind CSS
+        - WebSocket
+        - Blockly
+        - Node.js
+        - RabbitMQ
+        - MongoDB
+        - Docker
+        - Linux (Debian + RPM)
+        - Bash
     from: 2021-04-05
     to: 2024-09-13
 location: Daresbury, Cheshire, United Kingdom
