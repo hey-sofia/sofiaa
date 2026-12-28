@@ -1,5 +1,10 @@
 import { Path, Svg } from "@react-pdf/renderer";
-import { Children, isValidElement, type ReactNode } from "react";
+import {
+  Children,
+  isValidElement,
+  type ReactElement,
+  type ReactNode,
+} from "react";
 import Logo from "../logo/Logo";
 
 /** Light-mode equivalents of the Tailwind classes used by the logo */
@@ -10,21 +15,22 @@ const fills: Record<string, string> = {
 };
 
 type LogoPath = { d: string; fill: string };
+type LogoProps = { d: string; className: string; children?: ReactNode };
 
 /** Finds every path in the website's logo, so the artwork isn't duplicated */
 const collectPaths = (node: ReactNode): LogoPath[] =>
   Children.toArray(node).flatMap((child) => {
-    if (!isValidElement<any>(child)) return [];
+    if (!isValidElement(child)) return [];
 
-    const { type, props } = child;
+    const { type, props } = child as ReactElement<LogoProps>;
     if (typeof type === "function") {
-      return collectPaths((type as (props: any) => ReactNode)(props));
+      return collectPaths((type as (props: LogoProps) => ReactNode)(props));
     }
     if (type !== "path") return collectPaths(props.children);
 
     const fillClass = props.className
       .split(/\s+/)
-      .find((name: string) => name in fills);
+      .find((name) => name in fills);
     if (!fillClass) {
       throw new Error(`No PDF colour for logo path: "${props.className}"`);
     }
