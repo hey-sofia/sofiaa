@@ -1,7 +1,13 @@
-import { z, defineCollection } from "astro:content";
+import { defineCollection } from "astro:content";
+import { glob } from "astro/loaders";
+import { z } from "astro/zod";
+
+const markdownIn = (folder: string) =>
+  glob({ pattern: "**/*.md", base: `./src/content/${folder}` });
 
 export const collections = {
   education: defineCollection({
+    loader: markdownIn("education"),
     schema: z.object({
       institution: z.string(),
       course: z.string(),
@@ -12,6 +18,7 @@ export const collections = {
     }),
   }),
   experience: defineCollection({
+    loader: markdownIn("experience"),
     schema: z.object({
       company: z.string(),
       roles: z.array(
@@ -39,6 +46,7 @@ export const collections = {
     }),
   }),
   projects: defineCollection({
+    loader: markdownIn("projects"),
     schema: z.object({
       title: z.string(),
       order: z.number(),
