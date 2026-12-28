@@ -11,7 +11,9 @@
     "format": "prettier --write .",
     "check:format": "prettier --check .",
     "check:types": "astro check",
-    "check:cv": "node scripts/check-cv.mjs"
+    "check:cv": "node scripts/check-cv.mjs",
+    "check:visual": "node scripts/check-visual.mjs",
+    "check:live": "node scripts/check-live.mjs"
   },
   "dependencies": {
     "@astrojs/react": "^7.1.11",
@@ -29,6 +31,7 @@
     "@tailwindcss/typography": "^0.5.20",
     "autoprefixer": "^10.7.1",
     "pdfjs-dist": "^6.5.438",
+    "playwright": "^1.66.1",
     "postcss": "^8.5.35",
     "prettier": "^3.7.4",
     "prettier-plugin-astro": "^1.1.2",
