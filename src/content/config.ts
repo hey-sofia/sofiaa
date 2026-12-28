@@ -21,6 +21,18 @@ export const collections = {
           tech: z.optional(z.array(z.string())),
           from: z.date(),
           to: z.optional(z.date()),
+          /** PDF CV only: overrides for the above, plus bullet-point highlights */
+          cv: z.optional(
+            z
+              .object({
+                title: z.string(),
+                description: z.string(),
+                highlights: z.array(z.string()),
+                tech: z.array(z.string()),
+              })
+              .partial()
+              .strict(),
+          ),
         }),
       ),
       location: z.string(),
@@ -29,12 +41,15 @@ export const collections = {
   projects: defineCollection({
     schema: z.object({
       title: z.string(),
+      order: z.number(),
       description: z.string(),
       tags: z.optional(z.array(z.string())),
       path: z.string(),
       github: z.string(),
       imagePath: z.string(),
       imageAltText: z.string(),
+      /** PDF CV only: overrides for the above */
+      cv: z.optional(z.object({ description: z.string() }).strict()),
     }),
   }),
 };

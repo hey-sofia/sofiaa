@@ -3,16 +3,15 @@ import Card from "@components/base/Card.astro";
 import Layout from "../layouts/Layout.astro";
 import ImageCard from "@components/base/ImageCard.astro";
 import Accordion from "@components/base/Accordion.astro";
+import { profile } from "../data/profile";
 ---
 
 <Layout title="Hi, I'm Sofia">
   <Card>
     <div class="prose font-sans">
-      <p>Based in Manchester, United Kingdom</p>
+      <p>Based in {profile.location}</p>
       <p>
-        In my day job I work as a Senior Developer at a scale-up SaaS
-        Reg/FinTech, and previous roles saw me developing SaaS and on-prem
-        products for the IIoT, Supply Chain, and PPM sectors.
+        {profile.summary}
       </p>
       <p>
         My interests of late have been in emerging web technologies like
@@ -57,12 +56,10 @@ import Accordion from "@components/base/Accordion.astro";
       </p>
       <ul class="mt-2">
         <li>
-          <a href="https://github.com/hey-sofia" target="_blank">GitHub</a>
+          <a href={profile.github} target="_blank">GitHub</a>
         </li>
         <li>
-          <a href="https://www.linkedin.com/in/sofia-codes/" target="_blank"
-            >LinkedIn</a
-          >
+          <a href={profile.linkedin} target="_blank">LinkedIn</a>
         </li>
         <li>
           Or just email me at
