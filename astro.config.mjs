@@ -1,11 +1,11 @@
 import { defineConfig, passthroughImageService } from "astro/config";
-import tailwind from "@astrojs/tailwind";
-
 import react from "@astrojs/react";
 
 // https://astro.build/config
 export default defineConfig({
-  integrations: [tailwind(), react()],
+  integrations: [react()],
+  // Keep line breaks between inline elements as spaces, as Prettier expects
+  compressHTML: true,
   image: {
     service: passthroughImageService(),
   },

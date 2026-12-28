@@ -1,5 +1,5 @@
 ---
-import type { CollectionEntry } from "astro:content";
+import { render, type CollectionEntry } from "astro:content";
 import { formatDate } from "@helpers/dates";
 import Accordion from "@components/base/Accordion.astro";
 import Card from "@components/base/Card.astro";
@@ -9,7 +9,7 @@ export interface Props {
 }
 
 const { entry } = Astro.props;
-const { Content } = await entry.render();
+const { Content } = await render(entry);
 const {
   data: { course, institution, from, to, grade, modules },
   body,
