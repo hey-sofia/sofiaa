@@ -14,7 +14,7 @@
     "check:cv": "node scripts/check-cv.mjs"
   },
   "dependencies": {
-    "@astrojs/react": "^4.4.2",
+    "@astrojs/react": "^7.1.11",
     "@astrojs/tailwind": "^6.0.2",
     "@react-pdf/renderer": "^4.9.2",
     "@types/react": "^18.2.6",
