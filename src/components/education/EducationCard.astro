@@ -18,11 +18,12 @@ const {
 
 <Card>
   <h2>
-    <span class="text-xl font-semibold">{course}</span> &sdot; <span
-      >{institution}</span
-    >
+    <span class="text-xl font-semibold">{course}</span> &sdot;{" "}
+    <span>{institution}</span>
   </h2>
-  <p>{formatDate(from)} - {formatDate(to)}</p>
+  <p>
+    {formatDate(from)} - {formatDate(to)}
+  </p>
   <p class="mb-4">Grade: {grade}</p>
   <div class="prose font-sans">
     <Accordion summary="Modules" details={modules} />

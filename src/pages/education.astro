@@ -7,11 +7,11 @@ const education = await getCollection("education");
 ---
 
 <Layout title="Education">
-  {
-    education
-      .sort((a, b) => {
-        return a.data.from < b.data.from ? 1 : -1;
-      })
-      .map((entry) => <EducationCard entry={entry} />)
-  }
+  {education
+    .sort((a, b) => {
+      return a.data.from < b.data.from ? 1 : -1;
+    })
+    .map((entry) => (
+      <EducationCard entry={entry} />
+    ))}
 </Layout>

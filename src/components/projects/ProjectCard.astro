@@ -35,24 +35,20 @@ if (!images[imagePath])
       class:list={"rounded-md shadow-sm my-2"}
     />
     <div class="flex justify-end gap-2">
-      {
-        github && (
-          <BaseButton
-            title="Github"
-            path={github}
-            classes="smol w-fit mt-2 self-end"
-          />
-        )
-      }
-      {
-        path && (
-          <BaseButton
-            title={`Visit ${title}`}
-            path={path}
-            classes="smol w-fit mt-2 self-end"
-          />
-        )
-      }
+      {github && (
+        <BaseButton
+          title="Github"
+          path={github}
+          classes="smol w-fit mt-2 self-end"
+        />
+      )}
+      {path && (
+        <BaseButton
+          title={`Visit ${title}`}
+          path={path}
+          classes="smol w-fit mt-2 self-end"
+        />
+      )}
     </div>
-  </section></Card
->
+  </section>
+</Card>

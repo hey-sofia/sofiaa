@@ -9,5 +9,7 @@ const projects = (await getCollection("projects")).sort(
 ---
 
 <Layout title="Projects">
-  {projects.map((entry) => <ProjectCard entry={entry} />)}
+  {projects.map((entry) => (
+    <ProjectCard entry={entry} />
+  ))}
 </Layout>

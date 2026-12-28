@@ -11,5 +11,7 @@ const sortedExperience = experience.sort((a, b) =>
 ---
 
 <Layout title="Experience">
-  {sortedExperience.map((entry) => <ExperienceCard entry={entry} />)}
+  {sortedExperience.map((entry) => (
+    <ExperienceCard entry={entry} />
+  ))}
 </Layout>
