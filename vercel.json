@@ -1,0 +1,17 @@
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "redirects": [
+    {
+      "source": "/pdf",
+      "has": [{ "type": "host", "value": "(www\\.)?sofia\\.cv" }],
+      "destination": "https://www.sofia.bio/sofia-cv.pdf",
+      "permanent": false
+    },
+    {
+      "source": "/(.*)",
+      "has": [{ "type": "host", "value": "(www\\.)?sofia\\.cv" }],
+      "destination": "https://www.sofia.bio/cv",
+      "permanent": false
+    }
+  ]
+}

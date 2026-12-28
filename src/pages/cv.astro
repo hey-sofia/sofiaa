@@ -1,0 +1,23 @@
+---
+import BaseButton from "@components/base/BaseButton";
+import Card from "@components/base/Card.astro";
+import Layout from "../layouts/Layout.astro";
+import { cvPath } from "../data/profile";
+---
+
+<Layout title="My CV">
+  <Card>
+    <div class="prose font-sans">
+      <p>
+        Everything from my <a class="link" href="/experience">Experience</a>, <a
+          class="link"
+          href="/education">Education</a
+        > and <a class="link" href="/projects">Projects</a> pages, in one handy PDF.
+      </p>
+    </div>
+    <div class="flex flex-wrap justify-center gap-4 mt-6 mb-2">
+      <BaseButton title="Download PDF" path={cvPath} download />
+      <BaseButton title="View in browser" path={cvPath} target="_blank" />
+    </div>
+  </Card>
+</Layout>

@@ -21,6 +21,17 @@ export const collections = {
           tech: z.optional(z.array(z.string())),
           from: z.date(),
           to: z.optional(z.date()),
+          /** Overrides used in place of the above in the PDF CV only */
+          cv: z.optional(
+            z
+              .object({
+                title: z.string(),
+                description: z.string(),
+                tech: z.array(z.string()),
+              })
+              .partial()
+              .strict(),
+          ),
         }),
       ),
       location: z.string(),
@@ -29,6 +40,7 @@ export const collections = {
   projects: defineCollection({
     schema: z.object({
       title: z.string(),
+      order: z.number(),
       description: z.string(),
       tags: z.optional(z.array(z.string())),
       path: z.string(),

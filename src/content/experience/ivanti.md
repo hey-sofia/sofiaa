@@ -23,6 +23,8 @@ roles:
       - Docker
       - Linux (Debian + RPM)
       - Bash
+    cv:
+      description: Helped take an Industrial IoT (IIoT) platform to market following its acquisition by Ivanti, working alongside a dev team in France and Product/UX teams in the US.<br><br>Integrated the product tightly with both the Ivanti Neurons platform and Velocity app and, working with partners like Zebra, built features that enabled warehouse automation in a variety of ways and at scale.
     from: 2021-04-05
     to: 2024-09-13
 location: Daresbury, Cheshire, United Kingdom

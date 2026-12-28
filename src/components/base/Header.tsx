@@ -10,6 +10,7 @@ export default function Header() {
     { title: "Experience", path: "/experience" },
     { title: "Education", path: "/education" },
     { title: "Projects", path: "/projects" },
+    { title: "CV", path: "/cv" },
   ];
 
   const isWindowScrolled = () => window.scrollY > 50;
