@@ -48,7 +48,7 @@ const MenuButton = ({ isOpen, onClick }: MenuButtonProps) => (
 export default function Header({ title, path }: Props) {
   const [isMenuOpen, setMenuOpen] = useState(false);
   const [isDropped, setDropped] = useState(false);
-  const { greet, ...dog } = useDogPose();
+  const { hoverHandlers, ...dog } = useDogPose();
 
   useEffect(() => {
     const update = () =>
@@ -92,7 +92,7 @@ export default function Header({ title, path }: Props) {
       href="/"
       aria-label="Home"
       className={`${size} shrink-0 transition-transform hover:scale-[0.98] active:scale-[0.96] motion-reduce:transition-none`}
-      onPointerEnter={greet}
+      {...hoverHandlers}
     >
       <Logo {...dog} />
     </a>
