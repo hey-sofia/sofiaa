@@ -57,7 +57,7 @@ const pageTransition = {
     <ClientRouter />
   </head>
   <body>
-    <Header client:load />
+    <Header client:load title={title} path={Astro.url.pathname} />
     <main class="main">
       <h1 class="text-5xl sm:text-5xl text-center font-excalifont mb-4">
         {title}

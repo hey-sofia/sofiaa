@@ -42,12 +42,74 @@
 .html {
   @apply bg-slate-100 dark:bg-dusk-page max-h-full overflow-y-scroll bg-dot-grid;
 }
-.header {
-  @apply bg-transparent motion-reduce:transition-none z-10 fixed w-full;
+/** Scrolls away with the page **/
+.top-header {
+  @apply absolute inset-x-0 top-0 mx-auto max-w-prose p-4 sm:pl-0
+    flex items-center justify-center sm:justify-between;
 }
-.header.with-background {
-  @apply bg-periwinkle-light dark:bg-dusk-header bg-opacity-60 dark:bg-opacity-60 
-  backdrop-blur-sm border-b-2 border-b-periwinkle-regular dark:border-b-dusk-header;
+
+/** Drops in once the top header has scrolled away **/
+.drop-bar {
+  @apply fixed inset-x-0 top-2 z-20 mx-auto max-w-prose px-2.5 sm:px-0 invisible;
+  transform: translateY(calc(-100% - 24px));
+  transition:
+    transform 0.22s ease-in,
+    visibility 0s 0.22s;
+}
+.drop-bar.dropped {
+  @apply visible;
+  transform: none;
+  transition: transform 0.46s cubic-bezier(0.3, 1.55, 0.5, 1);
+}
+.drop-bar-box {
+  @apply rounded-2xl border-2 bg-periwinkle-light dark:bg-dusk-header
+    border-periwinkle-regular dark:border-dusk-border
+    shadow-periwinkle dark:shadow-dusk
+    text-periwinkle-medium dark:text-periwinkle-light;
+}
+
+/** Menu on narrow screens, which unrolls from the bar **/
+.menu {
+  @apply grid sm:hidden invisible;
+  grid-template-rows: 0fr;
+  transition:
+    grid-template-rows 0.34s cubic-bezier(0.3, 1.1, 0.4, 1),
+    visibility 0s 0.34s;
+}
+.menu > ul {
+  @apply overflow-hidden min-h-0 px-4;
+}
+.menu li {
+  @apply pb-3 first:pt-2 opacity-0 -translate-y-2.5;
+  transition:
+    opacity 0.2s,
+    transform 0.3s;
+}
+.menu-open .menu {
+  @apply visible;
+  grid-template-rows: 1fr;
+  transition-delay: 0s;
+}
+.menu-open .menu li {
+  @apply opacity-100 translate-y-0;
+  transition-delay: calc(60ms + var(--i) * 45ms);
+}
+.menu-veil {
+  @apply fixed inset-0 z-10 bg-periwinkle-darker/50 sm:hidden
+    opacity-0 pointer-events-none transition-opacity duration-300;
+}
+.menu-open .menu-veil {
+  @apply opacity-100 pointer-events-auto;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .drop-bar,
+  .drop-bar.dropped,
+  .menu,
+  .menu li,
+  .menu-veil {
+    transition: none;
+  }
 }
 
 .main {
@@ -113,6 +175,39 @@ h1 {
 /* Slimmer when the buttons share a row with the logo */
 .btn.nav-btn {
   @apply sm:px-3 sm:py-1.5 sm:text-base;
+}
+
+/* The three lines turn into a cross when the menu is open */
+.menu-btn {
+  @apply grid place-items-center w-14 h-11 p-0;
+}
+/* .btn adds these on hover, and they would push the lines out of place */
+.btn.menu-btn::before,
+.btn.menu-btn::after {
+  content: none;
+}
+.menu-btn > i {
+  @apply col-start-1 row-start-1 w-5 h-0.5 rounded bg-current
+    transition duration-300 motion-reduce:transition-none;
+}
+.menu-btn > i:first-child {
+  @apply -translate-y-1.5;
+}
+.menu-btn > i:last-child {
+  @apply translate-y-1.5;
+}
+.menu-open .menu-btn > i:first-child {
+  @apply translate-y-0 rotate-45;
+}
+.menu-open .menu-btn > i:nth-child(2) {
+  @apply opacity-0;
+}
+.menu-open .menu-btn > i:last-child {
+  @apply translate-y-0 -rotate-45;
+}
+
+.btn[aria-current] {
+  @apply bg-periwinkle-light dark:bg-dusk-header;
 }
 
 .arrow-stroke {

@@ -1,4 +1,4 @@
-import { useEffect, useState, type RefObject } from "react";
+import { useEffect, useRef, useState } from "react";
 
 export type DogPose = "still" | "blink" | "pant" | "scratch" | "asleep";
 type Act = { pose: DogPose; seconds: number };
@@ -23,15 +23,15 @@ const FRAME_SECONDS: Partial<Record<DogPose, number>> = {
 
 /**
  * What the dog in the logo is up to. They fidget now and then, pant when
- * `target` is hovered over, and sleep while nobody's using the page.
+ * greeted, and sleep while nobody's using the page.
  */
-export function useDogPose(target: RefObject<HTMLElement | null>) {
+export function useDogPose() {
   const [pose, setPose] = useState<DogPose>("still");
   const [frame, setFrame] = useState<0 | 1>(0);
+  const pant = useRef(() => {});
 
   useEffect(() => {
     const reducedMotion = matchMedia("(prefers-reduced-motion: reduce)");
-    const element = target.current;
     let current: DogPose = "still";
     let next: number | undefined;
     let bedtime: number | undefined;
@@ -60,13 +60,12 @@ export function useDogPose(target: RefObject<HTMLElement | null>) {
       }, BEDTIME * 1000);
       if (current === "asleep") rest();
     };
-    const greet = () => act(PANT);
 
     const stop = () => {
       clearTimeout(next);
       clearTimeout(bedtime);
       ACTIVITY.forEach((type) => window.removeEventListener(type, stayUp));
-      element?.removeEventListener("pointerenter", greet);
+      pant.current = () => {};
       show("still");
     };
     const start = () => {
@@ -75,7 +74,7 @@ export function useDogPose(target: RefObject<HTMLElement | null>) {
       ACTIVITY.forEach((type) => {
         window.addEventListener(type, stayUp, { passive: true });
       });
-      element?.addEventListener("pointerenter", greet);
+      pant.current = () => act(PANT);
       stayUp();
       rest();
     };
@@ -86,7 +85,7 @@ export function useDogPose(target: RefObject<HTMLElement | null>) {
       stop();
       reducedMotion.removeEventListener("change", start);
     };
-  }, [target]);
+  }, []);
 
   useEffect(() => {
     setFrame(0);
@@ -98,5 +97,5 @@ export function useDogPose(target: RefObject<HTMLElement | null>) {
     return () => clearInterval(timer);
   }, [pose]);
 
-  return { pose, frame };
+  return { pose, frame, greet: () => pant.current() };
 }

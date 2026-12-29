@@ -2,7 +2,7 @@
  * The extra lines for each of the dog's poses. They're drawn at the scale of
  * the dog in sofi-pixi, which was traced from this logo.
  */
-import type { ReactNode } from "react";
+import { useId, type ReactNode } from "react";
 
 type Frame = { frame: 0 | 1 };
 
@@ -53,41 +53,44 @@ export const DroopyEar = () => (
   </PoseGroup>
 );
 
-export const ScratchingPaw = ({ frame }: Frame) => (
-  <>
-    <clipPath id="logo-circle">
-      <circle cx={255.5} cy={238} r={216} />
-    </clipPath>
-    <g clipPath="url(#logo-circle)">
-      <PoseGroup>
-        <g
-          transform={
-            frame === 0
-              ? "translate(516 258) rotate(-8)"
-              : "translate(524 312) rotate(-12)"
-          }
-        >
+export const ScratchingPaw = ({ frame }: Frame) => {
+  const circle = useId();
+  return (
+    <>
+      <clipPath id={circle}>
+        <circle cx={255.5} cy={238} r={216} />
+      </clipPath>
+      <g clipPath={`url(#${circle})`}>
+        <PoseGroup>
+          <g
+            transform={
+              frame === 0
+                ? "translate(516 258) rotate(-8)"
+                : "translate(524 312) rotate(-12)"
+            }
+          >
+            <path
+              className="fill-periwinkle-light dark:fill-periwinkle-regular"
+              d="M64 400C66 250 58 190 34 140C24 116 22 90 24 66C42 44 34 8 8 0C-22 -6 -46 14 -42 42C-40 56 -32 66 -24 72C-28 110 -24 140 -8 172C10 220 4 300 -4 400"
+            />
+            <path
+              strokeWidth={9}
+              d="M-16 4C-20 16 -18 24 -14 30M12 2C10 14 12 22 16 28"
+            />
+          </g>
           <path
-            className="fill-periwinkle-light dark:fill-periwinkle-regular"
-            d="M64 400C66 250 58 190 34 140C24 116 22 90 24 66C42 44 34 8 8 0C-22 -6 -46 14 -42 42C-40 56 -32 66 -24 72C-28 110 -24 140 -8 172C10 220 4 300 -4 400"
+            strokeWidth={10}
+            d={
+              frame === 0
+                ? "M574 224C584 236 590 250 592 264M470 214C478 206 488 202 498 202"
+                : "M584 276C592 290 596 304 596 318M478 262C484 252 492 248 502 246"
+            }
           />
-          <path
-            strokeWidth={9}
-            d="M-16 4C-20 16 -18 24 -14 30M12 2C10 14 12 22 16 28"
-          />
-        </g>
-        <path
-          strokeWidth={10}
-          d={
-            frame === 0
-              ? "M574 224C584 236 590 250 592 264M470 214C478 206 488 202 498 202"
-              : "M584 276C592 290 596 304 596 318M478 262C484 252 492 248 502 246"
-          }
-        />
-      </PoseGroup>
-    </g>
-  </>
-);
+        </PoseGroup>
+      </g>
+    </>
+  );
+};
 
 export const Snores = ({ frame }: Frame) => (
   <PoseGroup>

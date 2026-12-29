@@ -1,11 +1,11 @@
 type BaseButtonProps = {
   title: string;
-  path?: string;
+  path: string;
   target?: string;
   download?: boolean;
   classes?: string;
-  children?: React.ReactNode;
-  onClick?: (event: React.MouseEvent<HTMLAnchorElement>) => void;
+  /** Whether it links to the page it's on */
+  isCurrent?: boolean;
 };
 
 export default function BaseButton({
@@ -13,24 +13,16 @@ export default function BaseButton({
   path,
   target = "_self",
   download,
-  children,
-  classes,
-  onClick,
+  classes = "",
+  isCurrent,
 }: BaseButtonProps) {
-  if (!path) {
-    return (
-      <a className={"btn " + classes} onClick={onClick}>
-        {children || title}
-      </a>
-    );
-  }
   return (
     <a
       href={path}
-      className={"btn " + classes}
+      className={`btn ${classes}`}
       target={target}
       download={download}
-      onClick={onClick}
+      aria-current={isCurrent ? "page" : undefined}
     >
       {title}
     </a>
