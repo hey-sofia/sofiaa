@@ -25,8 +25,8 @@ try {
   await page.goto(site, { waitUntil: "networkidle" });
   await page.evaluate(() => (window.sameDocument = true));
   for (const path of ["experience", "education", "projects", "cv"]) {
-    await page.locator("header a.btn.smol").click();
-    await page.locator(`header a[href="/${path}"]`).click();
+    await page.locator("header .menu-btn").click();
+    await page.locator(`#menu a[href="/${path}"]`).click();
     await page.waitForURL(new RegExp(`/${path}/?$`));
     await page.waitForLoadState("networkidle");
     check(
