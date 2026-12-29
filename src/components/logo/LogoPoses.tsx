@@ -6,7 +6,7 @@ import type { ReactNode } from "react";
 
 type Frame = { frame: 0 | 1 };
 
-const INK = "stroke-periwinkle-dark dark:stroke-periwinkle-regular";
+const INK = "stroke-periwinkle-dark dark:stroke-periwinkle-darker";
 
 const PoseGroup = ({ children }: { children: ReactNode }) => (
   <g
@@ -39,7 +39,7 @@ export const Tongue = ({ transform }: { transform: string }) => (
   <PoseGroup>
     <g transform={transform}>
       <path
-        className="fill-[#f3b6cf] dark:fill-[#a8708f]"
+        className="fill-[#f3b6cf]"
         d="M-20 0C-28 40 -30 84 -4 96C24 100 32 60 22 0"
       />
       <path strokeWidth={9} d="M0 14C-2 34 -2 48 0 62" />
@@ -68,7 +68,7 @@ export const ScratchingPaw = ({ frame }: Frame) => (
           }
         >
           <path
-            className="fill-periwinkle-light dark:fill-gunmetal"
+            className="fill-periwinkle-light dark:fill-periwinkle-regular"
             d="M64 400C66 250 58 190 34 140C24 116 22 90 24 66C42 44 34 8 8 0C-22 -6 -46 14 -42 42C-40 56 -32 66 -24 72C-28 110 -24 140 -8 172C10 220 4 300 -4 400"
           />
           <path

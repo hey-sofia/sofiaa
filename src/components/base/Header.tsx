@@ -57,7 +57,7 @@ export default function Header() {
                   onClick={() => setMenuOpen(!isMenuOpen)}
                 >
                   <svg
-                    className="stroke-periwinkle-medium dark:stroke-slate-300 w-6 h-6"
+                    className="stroke-periwinkle-medium dark:stroke-dusk-text w-6 h-6"
                     xmlns="http://www.w3.org/2000/svg"
                     fill="none"
                     viewBox="0 0 24 24"
