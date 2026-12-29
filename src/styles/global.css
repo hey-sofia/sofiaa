@@ -206,8 +206,10 @@ h1 {
   @apply translate-y-0 -rotate-45;
 }
 
+/* Stands out from the bar as well as the page */
 .btn[aria-current] {
-  @apply bg-periwinkle-light dark:bg-dusk-header;
+  @apply bg-periwinkle-dark text-periwinkle-lighter
+    dark:bg-periwinkle-regular dark:text-periwinkle-darker;
 }
 
 .arrow-stroke {
