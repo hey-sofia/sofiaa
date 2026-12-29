@@ -1,10 +1,11 @@
-import Logo from "../logo/Logo";
+import AnimatedLogo from "../logo/AnimatedLogo";
 import BaseButton from "./BaseButton";
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 
 export default function Header() {
   const [isMenuOpen, setMenuOpen] = useState(false);
   const [isScrolled, setScrolled] = useState(false);
+  const homeLink = useRef<HTMLAnchorElement>(null);
 
   const navigationItems = [
     { title: "Experience", path: "/experience" },
@@ -38,13 +39,14 @@ export default function Header() {
             <div className="flex flex-1"></div>
 
             <a
+              ref={homeLink}
               href="/"
               className={`${
                 isScrolled ? "w-14 sm:w-20" : "w-36 h-36 flex-shrink-0 sm:w-36"
               } cursor-pointer transition-all hover:scale-[0.98] active:scale-[0.96] motion-reduce:transition-none`}
               aria-label="Home"
             >
-              <Logo />
+              <AnimatedLogo target={homeLink} />
             </a>
 
             <div className="flex-1 sm:hidden my-auto">
