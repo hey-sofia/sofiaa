@@ -79,9 +79,13 @@ export default function Header() {
             {navigationItems.map((page, i) => (
               <li
                 key={page.title}
-                className="mb-4 last:mb-2 sm:last:mb-0 sm:mr-4 sm:last:mr-0 sm:mb-0 h-fit"
+                className="mb-4 last:mb-2 sm:last:mb-0 sm:mr-2.5 sm:last:mr-0 sm:mb-0 h-fit"
               >
-                <BaseButton title={page.title} path={page.path} />
+                <BaseButton
+                  title={page.title}
+                  path={page.path}
+                  classes="nav-btn"
+                />
               </li>
             ))}
           </ul>

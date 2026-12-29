@@ -110,6 +110,11 @@ h1 {
   @apply dark:shadow-dusk-small dark:hover:shadow-dusk-small-hover;
 }
 
+/* Slimmer when the buttons share a row with the logo */
+.btn.nav-btn {
+  @apply sm:px-3 sm:py-1.5 sm:text-base;
+}
+
 .arrow-stroke {
   stroke-linecap: round;
   stroke-linejoin: round;
