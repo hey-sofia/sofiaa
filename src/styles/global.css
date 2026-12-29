@@ -208,8 +208,8 @@ h1 {
 
 /* Stands out from the bar as well as the page */
 .btn[aria-current] {
-  @apply bg-periwinkle-medium text-white
-    dark:bg-periwinkle-regular dark:text-periwinkle-darker;
+  @apply bg-periwinkle-light text-periwinkle-dark border-periwinkle-medium shadow-periwinkle-medium
+    dark:bg-periwinkle-regular dark:text-periwinkle-darker dark:border-dusk-border dark:shadow-dusk-border;
 }
 
 .arrow-stroke {
