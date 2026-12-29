@@ -208,7 +208,7 @@ h1 {
 
 /* Stands out from the bar as well as the page */
 .btn[aria-current] {
-  @apply bg-periwinkle-dark text-periwinkle-lighter
+  @apply bg-periwinkle-medium text-white
     dark:bg-periwinkle-regular dark:text-periwinkle-darker;
 }
 
