@@ -40,28 +40,28 @@
 }
 
 .html {
-  @apply bg-slate-100 dark:bg-slate-700 max-h-full overflow-y-scroll bg-dot-grid;
+  @apply bg-slate-100 dark:bg-dusk-page max-h-full overflow-y-scroll bg-dot-grid;
 }
 .header {
   @apply bg-transparent motion-reduce:transition-none z-10 fixed w-full;
 }
 .header.with-background {
-  @apply bg-periwinkle-light dark:bg-gunmetal bg-opacity-60 dark:bg-opacity-60 
-  backdrop-blur-sm border-b-2 border-b-periwinkle-regular dark:border-b-gunmetal;
+  @apply bg-periwinkle-light dark:bg-dusk-header bg-opacity-60 dark:bg-opacity-60 
+  backdrop-blur-sm border-b-2 border-b-periwinkle-regular dark:border-b-dusk-header;
 }
 
 .main {
   @apply z-0 m-auto max-w-prose
   text-periwinkle-medium
-  dark:text-slate-300 
+  dark:text-dusk-text 
   p-2 h-full pt-44 sm:pt-44  
   sm:opacity-100;
 }
 .main > article > div > ul > li {
-  @apply text-periwinkle-medium dark:text-slate-300;
+  @apply text-periwinkle-medium dark:text-dusk-text;
 }
 .main > article > div > ul > li > a {
-  @apply text-periwinkle-medium dark:text-slate-300;
+  @apply text-periwinkle-medium dark:text-dusk-text;
 }
 
 h1 {
@@ -75,29 +75,29 @@ h1 {
 .card {
   @apply font-mono
   prose-p:text-periwinkle-medium
-  dark:text-slate-300
-  dark:prose-p:text-slate-300
-  dark:prose-li:text-slate-300
+  dark:text-dusk-text
+  dark:prose-p:text-dusk-text
+  dark:prose-li:text-dusk-text
   p-4
   mb-4
   border-2
   border-periwinkle-regular
-  dark:border-gunmetal-dark
+  dark:border-dusk-border
   shadow-periwinkle-hover
-  dark:shadow-gunmetal-hover
+  dark:shadow-dusk-hover
   bg-slate-50
-  dark:bg-slate-600
+  dark:bg-dusk-card
   rounded-xl;
 }
 
 .btn {
-  @apply cursor-pointer font-excalifont text-lg text-periwinkle-medium dark:text-slate-300
-        bg-slate-50 dark:bg-slate-600
+  @apply cursor-pointer font-excalifont text-lg text-periwinkle-medium dark:text-dusk-text
+        bg-slate-50 dark:bg-dusk-card
         block px-4 py-2
-        border-2 border-solid border-periwinkle-regular dark:border-gunmetal-dark
+        border-2 border-solid border-periwinkle-regular dark:border-dusk-border
         rounded-xl
         shadow-periwinkle hover:shadow-periwinkle-hover
-        dark:shadow-gunmetal-dark dark:hover:shadow-gunmetal-hover
+        dark:shadow-dusk dark:hover:shadow-dusk-hover
         transition-all
         relative top-0 left-0
         hover:top-0.5 hover:-left-0.5
@@ -107,7 +107,12 @@ h1 {
 }
 
 .btn.smol {
-  @apply dark:shadow-gunmetal-small dark:hover:shadow-gunmetal-small-hover;
+  @apply dark:shadow-dusk-small dark:hover:shadow-dusk-small-hover;
+}
+
+/* Slimmer when the buttons share a row with the logo */
+.btn.nav-btn {
+  @apply sm:px-3 sm:py-1.5 sm:text-base;
 }
 
 .arrow-stroke {
@@ -120,11 +125,11 @@ h1 {
 
 .acc-details {
   @apply text-periwinkle-dark bg-periwinkle-light 
-  border-periwinkle-lighter dark:bg-slate-700 rounded-lg border-2 dark:border-gunmetal-dark
+  border-periwinkle-lighter dark:bg-dusk-page rounded-lg border-2 dark:border-dusk-border
   shiny noise;
 }
 .acc-summary {
-  @apply font-excalifont text-lg text-periwinkle-medium dark:text-slate-300
+  @apply font-excalifont text-lg text-periwinkle-medium dark:text-dusk-text
     cursor-pointer select-none py-4 px-1
     group-open:pb-0  list-none [&::-webkit-details-marker]:hidden 
     flex items-center justify-start gap-2;
@@ -145,7 +150,7 @@ h1 {
 
 @media (prefers-color-scheme: dark) {
   .acc-details > * > ul > li::before {
-    background-image: url("../assets/dot-slate.svg");
+    background-image: url("../assets/dot-dusk.svg");
   }
 }
 
@@ -155,7 +160,7 @@ h1 {
 
 .tag {
   @apply inline-flex items-center rounded 
-  bg-periwinkle-lighter dark:bg-slate-700 
+  bg-periwinkle-lighter dark:bg-dusk-page 
   p-1 px-2 mx-1 my-1
   text-sm gap-1 h-fit whitespace-nowrap;
 }
@@ -165,5 +170,5 @@ a > img {
 }
 
 .link {
-  @apply text-periwinkle-medium dark:text-slate-300;
+  @apply text-periwinkle-medium dark:text-dusk-text;
 }

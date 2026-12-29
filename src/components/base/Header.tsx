@@ -1,10 +1,11 @@
-import Logo from "../logo/Logo";
+import AnimatedLogo from "../logo/AnimatedLogo";
 import BaseButton from "./BaseButton";
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 
 export default function Header() {
   const [isMenuOpen, setMenuOpen] = useState(false);
   const [isScrolled, setScrolled] = useState(false);
+  const homeLink = useRef<HTMLAnchorElement>(null);
 
   const navigationItems = [
     { title: "Experience", path: "/experience" },
@@ -38,13 +39,14 @@ export default function Header() {
             <div className="flex flex-1"></div>
 
             <a
+              ref={homeLink}
               href="/"
               className={`${
                 isScrolled ? "w-14 sm:w-20" : "w-36 h-36 flex-shrink-0 sm:w-36"
               } cursor-pointer transition-all hover:scale-[0.98] active:scale-[0.96] motion-reduce:transition-none`}
               aria-label="Home"
             >
-              <Logo />
+              <AnimatedLogo target={homeLink} />
             </a>
 
             <div className="flex-1 sm:hidden my-auto">
@@ -55,7 +57,7 @@ export default function Header() {
                   onClick={() => setMenuOpen(!isMenuOpen)}
                 >
                   <svg
-                    className="stroke-periwinkle-medium dark:stroke-slate-300 w-6 h-6"
+                    className="stroke-periwinkle-medium dark:stroke-dusk-text w-6 h-6"
                     xmlns="http://www.w3.org/2000/svg"
                     fill="none"
                     viewBox="0 0 24 24"
@@ -77,9 +79,13 @@ export default function Header() {
             {navigationItems.map((page, i) => (
               <li
                 key={page.title}
-                className="mb-4 last:mb-2 sm:last:mb-0 sm:mr-4 sm:last:mr-0 sm:mb-0 h-fit"
+                className="mb-4 last:mb-2 sm:last:mb-0 sm:mr-2.5 sm:last:mr-0 sm:mb-0 h-fit"
               >
-                <BaseButton title={page.title} path={page.path} />
+                <BaseButton
+                  title={page.title}
+                  path={page.path}
+                  classes="nav-btn"
+                />
               </li>
             ))}
           </ul>
